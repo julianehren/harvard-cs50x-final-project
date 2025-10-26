@@ -1,0 +1,31 @@
+<!-- Done on August 17-18 and 23-26, 2023 -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <h3><u>Register</u></h3>
+    <br>
+
+    <form action="/register" method="post">
+        <div class="mb-3">
+            <!-- User should be propted for username -->
+            <!-- Require that a user inputs a username, implemented as a text field whose name is username -->
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" id="username" name="username" placeholder="Username" type="text">
+        </div>
+        <div class="mb-3">
+            <!-- User should be prompted for a password -->
+            <!-- Require that a user input a password, implemented as a text field whose name is password -->
+            <input class="form-control mx-auto w-auto" id="password" name="password" placeholder="Password" type="password">
+        </div>
+        <div class="mb-3">
+            <!-- User should be prompted for a password verification -->
+            <!-- Require that the user inputs that same password again, implemented as a text field whose name is confirmation -->
+            <input class="form-control mx-auto w-auto" id="confirmation" name="confirmation" placeholder="Confirm Password" type="password">
+        </div>
+        <button class="btn btn-primary" type="submit">Register</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,33 @@
+<!-- Done on August 17-18 and 23-26, 2023 -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    New Message
+{% endblock %}
+
+{% block main %}
+    <h3><u>New Message</u></h3>
+    <br>
+
+    <form action="/send" method="post">
+        <div class="mb-3">
+
+            <!-- Require that a user inputs a sender's name -->
+            <p><b>From:</b></p>
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="sender" placeholder="Username (Sender)" type="text">
+            <br>
+
+            <!-- Require that a user inputs a receiver's name -->
+            <p><b>To:</b></p>
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="receiver" placeholder="Username (Receiver)" type="text">
+            <br>
+
+            <!-- Require that a user inputs a message -->
+            <p><b>Message:</b></p>
+            <textarea class="form-control mx-auto w-auto" name="message" cols="25" rows="4" placeholder="Enter your message here"></textarea>
+
+        </div>
+        <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+{% endblock %}

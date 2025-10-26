@@ -1,0 +1,33 @@
+<!-- Done on August 17-18 and 23-26, 2023 -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Inbox
+{% endblock %}
+
+{% block main %}
+    <h3><u>Inbox</u></h2>
+    <br>
+
+    <table class="table table-bordered table-striped mx-auto w-75">
+        <thead class="thead-light">
+            <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in inbox %}
+            <tr>
+                <td>{{ entry.sender_username }}</td>
+                <td>{{ entry.receiver_username }}</td>
+                <td>{{ entry.stamp }}</td>
+                <td>{{ entry.message }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

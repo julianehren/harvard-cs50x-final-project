@@ -1,0 +1,40 @@
+<!-- Done on August 17-18 and 23-26, 2023 -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Add (+)
+{% endblock %}
+
+{% block main %}
+    <h3><u>Add Technique</u></h3>
+    <br>
+
+    <form action="/add" method="post">
+        <div class="mb-3">
+
+            <select class="form-select mx-auto w-25" name="category_select" autofocus>
+                <option selected value="category">Category</option>
+                {% for category in categories %}
+                <option value="{{ category }}">{{ category }}</option>
+                {% endfor %}
+            </select>
+            <br>
+
+            <select class="form-select mx-auto w-25" name="position_select">
+                <option selected value="position">Position</option>
+                {% for position in positions %}
+                <option value="{{ position }}">{{ position }}</option>
+                {% endfor %}
+            </select>
+            <br>
+
+            <input autocomplete="off" autofocus class="form-control mx-auto w-25" name="title" placeholder="Title" type="text">
+            <br>
+
+            <input autocomplete="off" autofocus class="form-control mx-auto w-25" name="link" placeholder="Link" type="text">
+
+        </div>
+        <button class="btn btn-primary" type="submit">Add Technique</button>
+    </form>
+{% endblock %}

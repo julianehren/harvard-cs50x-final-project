@@ -1,0 +1,60 @@
+<!-- Done on August 17-18 and 23-26, 2023 -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+    <h3><u>Techniques Database</u></h3>
+    <br>
+
+    <form action="/" method="post">
+        <div class="mb-3">
+
+            <select class="form-select mx-auto w-25" name="category_filter" autofocus>
+                <option selected value="category">Category</option>
+                {% for category in categories %}
+                <option value="{{ category }}">{{ category }}</option>
+                {% endfor %}
+            </select>
+            <br>
+
+            <select class="form-select mx-auto w-25" name="position_filter">
+                <option selected value="position">Position</option>
+                {% for position in positions %}
+                <option value="{{ position }}">{{ position }}</option>
+                {% endfor %}
+            </select>
+
+        </div>
+        <button class="btn btn-primary" type="submit">Filter Moves</button>
+    </form>
+    <br>
+
+    <table class="table table-bordered table-striped mx-auto w-75">
+        <thead class="thead-light">
+            <tr>
+                <th>Category</th>
+                <th>Position</th>
+                <th>Title</th>
+                <th>Link</th>
+                <th>Preview</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for move in moves %}
+            <tr>
+                <td style="vertical-align:middle">{{ move.category }}</td>
+                <td style="vertical-align:middle">{{ move.position }}</td>
+                <td style="vertical-align:middle">{{ move.title }}</td>
+                <td style="vertical-align:middle"><a href="{{ move.link }}">{{ move.link }}</a></td>
+                <td style="vertical-align:middle"><a href="{{ move.link }}"><img src="https://img.youtube.com/vi/{{ move.link_id }}/0.jpg" alt="Thumbnail" width="160" height="90"></a></td>
+                <td style="vertical-align:middle"><form action="/" method="post"><button class="btn btn-primary" value="{{ move.title }}" name="delete" type="submit">Delete</button></form></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
